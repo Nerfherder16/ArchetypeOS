@@ -28,6 +28,8 @@ The catalog is declarative. Each connector carries:
 | `egress_allowed` | Whether data leaves the local/tailnet network. |
 | `browser_exposed` | Whether a credential/URL for this connector ships to the browser. |
 | `quota_policy` | Short label: `subscription` / `free-tier` / `self-hosted` / `metered` / `rate-limited` / `unmetered`. |
+| `credential_present` | Whether the connector's required credential (key/URL/flag) is currently set — a decomposed subset of `configured` for UI display (AOS-CONNECTOR-RUNTIME-001). |
+| `reachable` | Live probe result: `true` = reached, `false` = unreachable, `null` = not yet probed. A connector can be `configured=true` but `reachable=false` if its URL is down. |
 | `last_health_status` / `last_error` / `last_checked_at` | Recorded by a health probe (`POST /connectors/{name}/health`). |
 
 `GET /connectors` is a **read-only** view derived from the catalog + current

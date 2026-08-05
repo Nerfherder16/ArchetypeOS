@@ -54,7 +54,7 @@ jobs:
       - name: Compile API
         run: python -m compileall apps/api/app apps/api/tests
       - name: Test API
-        run: PYTHONPATH=apps/api pytest apps/api/tests
+        run: PYTHONPATH=.:apps/api pytest apps/api/tests
 
   worker-tests:
     name: Worker tests and lint
@@ -111,7 +111,7 @@ jobs:
       - name: Run pgvector-gated tests
         env:
           AOS_TEST_DATABASE_URL: postgresql+psycopg://archetypeos:archetypeos@localhost:5432/archetypeos_test
-        run: PYTHONPATH=apps/api pytest apps/api/tests -m pgvector
+        run: PYTHONPATH=.:apps/api pytest apps/api/tests -m pgvector
 
   embedder-tests:
     name: Embedder tests
@@ -143,7 +143,7 @@ jobs:
         run: |
           python -c "import importlib.util, sys; sys.exit('torch must NOT be installed for the embedder tier') if importlib.util.find_spec('torch') else print('ok - no torch')"
       - name: Run real embedder tests
-        run: PYTHONPATH=apps/api pytest apps/api/tests -m embedder
+        run: PYTHONPATH=.:apps/api pytest apps/api/tests -m embedder
 
   web-build:
     name: Web typecheck and build

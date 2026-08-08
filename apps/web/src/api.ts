@@ -27,6 +27,8 @@ export type Repository = {
   default_branch?: string | null;
   remote_url?: string | null;
   is_read_only: boolean;
+  // AOS-COHERENCE-2026-08-08: sensitivity was in RepositoryRead but missing here.
+  sensitivity: string;
   status: string;
   last_scanned_at: string | null;
   version: number;
@@ -255,6 +257,15 @@ export type Job = {
   attempts: number;
   project_id: string | null;
   repository_id: string | null;
+  // AOS-NODE-EXECUTION-001 / AOS-COHERENCE-2026-08-08: routing decision fields
+  // exposed by JobRead for the Control Tower audit, now surfaced in the frontend type.
+  required_capability: string | null;
+  sensitivity: string;
+  requires_write: boolean;
+  assigned_node_id: string | null;
+  routing_status: string;
+  routing_explanation: string | null;
+  routed_at: string | null;
 };
 
 export type KnowledgePage = {
@@ -717,6 +728,11 @@ export type Connector = {
   tier: string;
   enabled: boolean;
   configured: boolean;
+  // AOS-CONNECTOR-RUNTIME-001 / AOS-COHERENCE-2026-08-08: decomposed health
+  // status — credential present vs actually reachable (reachable is null until
+  // the first health check completes).
+  credential_present: boolean;
+  reachable: boolean | null;
   privacy_class: string;
   egress_allowed: boolean;
   browser_exposed: boolean;
